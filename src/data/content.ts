@@ -8,6 +8,13 @@ export const loremMedium = `${loremShort} Ut enim ad minim veniam, quis nostrud 
 export const mediaPageIntro =
   'As seen on screen and in print — from Food Network kitchens to Bay Area press and university dining. A sampling of interviews, features, and appearances that follow Chef Abbie’s work in private homes and professional kitchens.'
 
+export const homeHeroCopy = {
+  eyebrow: 'Multi-Award Winning Bay Area Chef',
+  title: 'Classical. Global. Personal.',
+  description:
+    'Le Cordon Bleu–trained chef Abbie serves the Bay Area from restaurant kitchens to your dining room. She brings classical training and the discipline of years in award-winning kitchens to every menu — built with you, sourced from local markets, and served so you can stay with your guests.',
+} as const
+
 export const homeKitchenIntro =
   'A few favorites from Abbie’s private menus — the kind of dishes she cooks for date nights, small celebrations, and long tables of friends. Each one is built on classical technique and Bay Area ingredients, scaled so you can make it at home and still make it feel special.'
 

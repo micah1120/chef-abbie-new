@@ -5,7 +5,9 @@ import {
 } from 'lucide-react'
 
 import { BonButton } from '@/components/bon/BonButton'
-import { loremMedium } from '@/data/content'
+import { homeHeroCopy } from '@/data/content'
+import { HighlightMark } from '@/components/bon/HighlightMark'
+import { highlightTitleWords } from '@/lib/highlightTitle'
 import { images } from '@/data/images'
 
 type HomeHeroProps = {
@@ -30,12 +32,16 @@ export function HomeHero({ onBookChef }: HomeHeroProps) {
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/70 to-transparent" />
       </div>
 
-      <h1 className="sr-only lg:hidden">Clean. Simple. Elegant.</h1>
+      <h1 className="sr-only lg:hidden">{homeHeroCopy.title}</h1>
 
       <div className="relative mx-auto flex min-h-[min(44vh,400px)] max-w-7xl flex-col px-4 pb-0 pt-2 sm:px-6 lg:min-h-[630px] lg:flex-row lg:items-stretch lg:gap-8 lg:pt-8 xl:min-h-[670px]">
         <div className="z-10 hidden max-w-xl flex-1 flex-col justify-start self-start text-left lg:flex lg:pb-6 lg:pt-32 xl:pt-40">
-          <p className="text-xs font-medium uppercase tracking-[0.38em] text-neutral-500">
-            Welcome to Abbie
+          <p className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-neutral-500 sm:text-xs sm:tracking-[0.22em]">
+            Multi-Award Winning{' '}
+            <HighlightMark variant={1}>
+              <span className="text-neutral-800">Bay Area</span>
+            </HighlightMark>{' '}
+            Chef
           </p>
           <UtensilsCrossedIcon
             className="mt-6 block size-11 text-neutral-600"
@@ -43,10 +49,10 @@ export function HomeHero({ onBookChef }: HomeHeroProps) {
             aria-hidden
           />
           <h1 className="mt-5 font-serif text-4xl font-medium text-neutral-900 sm:text-5xl md:text-[3.25rem] md:leading-tight">
-            Clean. Simple. Elegant.
+            {highlightTitleWords(homeHeroCopy.title, 1)}
           </h1>
           <p className="mt-6 max-w-lg text-base font-light leading-relaxed text-neutral-600">
-            {loremMedium}
+            {homeHeroCopy.description}
           </p>
           <div className="mt-10 flex flex-wrap justify-start gap-4">
             <BonButton

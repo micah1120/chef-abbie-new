@@ -6,11 +6,11 @@ import { SectionHeading } from '@/components/bon/SectionHeading'
 import { newsletterBlurb } from '@/data/content'
 
 const inputClassName =
-  'w-full rounded-full border border-neutral-200 bg-neutral-50/80 px-5 py-3 text-sm text-neutral-900 outline-none transition-[border-color,box-shadow,background-color] placeholder:text-neutral-400 focus:border-neutral-800 focus:bg-white focus:ring-2 focus:ring-neutral-900/10'
+  'w-full rounded-full border border-neutral-200 bg-white/80 px-5 py-3 text-sm text-neutral-900 outline-none transition-[border-color,box-shadow,background-color] placeholder:text-neutral-400 focus:border-neutral-800 focus:bg-white focus:ring-2 focus:ring-accent-sky/55'
 
 export function NewsletterSection() {
   return (
-    <section className="border-t border-neutral-200/80 bg-neutral-50 px-4 py-16 sm:px-6 sm:py-20">
+    <section className="border-t border-neutral-200/80 bg-accent-sky-muted/25 px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-xl">
         <Reveal>
           <div className="rounded-2xl border border-neutral-200/90 bg-white p-8 shadow-sm shadow-neutral-900/5 ring-1 ring-neutral-900/5 sm:p-10">

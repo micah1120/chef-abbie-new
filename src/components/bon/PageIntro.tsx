@@ -4,6 +4,7 @@ import { SparklesIcon } from 'lucide-react'
 import { iconForPageTitle } from '@/components/bon/pageIcons'
 import { Reveal } from '@/components/bon/Reveal'
 import { loremMedium } from '@/data/content'
+import { highlightTitleWords } from '@/lib/highlightTitle'
 import { cn } from '@/lib/utils'
 
 type PageIntroProps = {
@@ -43,7 +44,7 @@ export function PageIntro({
             aria-hidden
           />
           <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-900 sm:text-5xl md:text-[3.25rem]">
-            {title}
+            {highlightTitleWords(title, title.trim().split(/\s+/).length > 2 ? 2 : 1)}
           </h1>
         </Reveal>
         <Reveal delayMs={120}>

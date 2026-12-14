@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 
+import { highlightTitleWords } from '@/lib/highlightTitle'
 import { cn } from '@/lib/utils'
 
 type SectionHeadingProps = {
@@ -10,6 +11,8 @@ type SectionHeadingProps = {
   size?: 'sm' | 'md'
   className?: string
   titleClassName?: string
+  /** Mark the last word(s) with the sky highlighter */
+  highlight?: boolean
 }
 
 export function SectionHeading({
@@ -20,6 +23,7 @@ export function SectionHeading({
   className,
   titleClassName,
   size = 'md',
+  highlight = true,
 }: SectionHeadingProps) {
   const centered = align === 'center'
   const compact = size === 'sm'
@@ -44,7 +48,9 @@ export function SectionHeading({
           titleClassName,
         )}
       >
-        {title}
+        {highlight
+          ? highlightTitleWords(title, title.trim().split(/\s+/).length > 3 ? 2 : 1)
+          : title}
       </Tag>
     </div>
   )

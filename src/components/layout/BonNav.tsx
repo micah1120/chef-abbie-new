@@ -26,12 +26,13 @@ function navItemActive(pathname: string, item: NavItem) {
 }
 
 const linkBase =
-  'relative inline-block py-1 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-neutral-500 transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-neutral-900 after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-neutral-900 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/15 focus-visible:ring-offset-2'
+  'relative inline-block py-1 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-neutral-500 transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-neutral-900 after:transition-[transform,background-color] after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-neutral-900 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky/40 focus-visible:ring-offset-2'
 
 function linkClass(active: boolean, vertical: boolean) {
   return cn(
     linkBase,
-    active && 'text-neutral-900 after:scale-x-100',
+    active &&
+      '-translate-y-px text-neutral-900 after:scale-x-100 after:bg-accent-sky hover:after:bg-accent-sky',
     vertical && 'inline-block py-2.5 text-xs tracking-[0.16em] after:-bottom-0.5',
   )
 }

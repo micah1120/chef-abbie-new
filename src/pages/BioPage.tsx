@@ -1,6 +1,6 @@
 import { Reveal } from '@/components/bon/Reveal'
-import { cn } from '@/lib/utils'
 import { SectionHeading } from '@/components/bon/SectionHeading'
+import { StackedHighlightLines } from '@/components/bon/StackedHighlightLines'
 import { AwardIcon, MilestoneIcon } from 'lucide-react'
 import {
   aboutTimeline,
@@ -28,34 +28,16 @@ export function BioPage() {
                 className="pointer-events-none absolute bottom-full left-0 translate-y-[38%] select-none"
                 aria-label="Food is my language"
               >
-                {meetChefTaglineLines.map((line, index) => (
-                  <span
-                    key={line}
-                    className={cn(
-                      'block text-[3.45rem] font-bold uppercase leading-[0.86] tracking-[-0.03em] text-neutral-900 sm:text-[3.6rem] lg:text-[4rem]',
-                      index === 1 && 'pl-3.5 sm:pl-4',
-                      index === 2 && 'pl-7 sm:pl-9',
-                    )}
-                  >
-                    <span className="relative inline-block px-1 py-0.5 sm:px-1.5">
-                      <span
-                        className={cn(
-                          'pointer-events-none absolute -inset-x-1 inset-y-[0.2em] -z-10 opacity-90',
-                          index === 0 && '-skew-x-3 bg-[#ffc4e8]',
-                          index === 1 && '-skew-x-2 bg-[#ffd6f0]',
-                          index === 2 && '-skew-x-[4deg] bg-[#ffc4e8]',
-                        )}
-                        aria-hidden
-                      />
-                      <span className="relative">{line}</span>
-                    </span>
-                  </span>
-                ))}
+                <StackedHighlightLines
+                  lines={meetChefTaglineLines}
+                  lineClassName="text-[3.45rem] font-bold uppercase leading-[0.86] tracking-[-0.03em] text-neutral-900 sm:text-[3.6rem] lg:text-[4rem]"
+                />
               </p>
               <SectionHeading
                 title="Meet Chef"
                 align="left"
                 titleClassName="text-3xl sm:text-4xl"
+                highlight={false}
               />
               {meetChefBio.map((paragraph, index) => (
                 <p

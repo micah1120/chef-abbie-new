@@ -13,13 +13,13 @@ export function ReserveSection(_: ReserveSectionProps) {
   const { openBooking } = useBookChef()
 
   return (
-    <section className="border-y border-neutral-200/90 bg-neutral-50/60">
+    <section className="border-y border-neutral-200/90 bg-accent-sky-muted/35">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
             <div className="lg:col-span-4">
               <div
-                className="inline-flex size-11 items-center justify-center rounded-2xl bg-neutral-900 text-white"
+                className="inline-flex size-11 items-center justify-center rounded-2xl bg-neutral-900 text-white ring-4 ring-accent-sky/50"
                 aria-hidden
               >
                 <UtensilsCrossedIcon className="size-5" strokeWidth={1.5} />

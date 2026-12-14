@@ -151,10 +151,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                   to={href}
                   onClick={close}
                   className={cn(
-                    'mobile-nav-item flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-200',
+                    'mobile-nav-item group flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-200',
                     active
-                      ? 'bg-neutral-900 text-white'
-                      : 'text-neutral-900 hover:bg-neutral-100/80',
+                      ? 'bg-accent-sky-muted text-neutral-900'
+                      : 'text-neutral-900 hover:bg-neutral-900 hover:text-white',
                   )}
                   style={{ animationDelay: `${100 + index * 45}ms` }}
                 >
@@ -162,7 +162,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                     <NavIcon
                       className={cn(
                         'size-5 shrink-0',
-                        active ? 'text-white/85' : 'text-neutral-400',
+                        active ? 'text-neutral-400' : 'text-neutral-400 group-hover:text-white/85',
                       )}
                       strokeWidth={1.5}
                       aria-hidden
@@ -182,7 +182,9 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                     <span
                       className={cn(
                         'mt-0.5 block font-serif text-[1.45rem] leading-tight',
-                        active ? 'text-white' : 'text-neutral-900',
+                        active
+                          ? 'text-neutral-900'
+                          : 'text-neutral-900 group-hover:text-white',
                       )}
                     >
                       {item.label}
