@@ -11,7 +11,8 @@ npm run dev
 
 | Command           | Description              |
 | ----------------- | ------------------------ |
-| `npm run dev`     | Dev server               |
+| `npm run dev`     | Dev server (UI only)     |
+| `npm run dev:api` | Vite + `/api` via Vercel CLI |
 | `npm run build`   | Production build         |
 | `npm run lint`    | oxlint                   |
 | `npm run test`    | Vitest (watch)           |
@@ -22,7 +23,8 @@ npm run dev
 - **Routes:** `/`, `/about`, `/contact`, `/login`, `/dashboard` (protected), 404
 - **Auth:** `AuthProvider`, email/password sign-in & sign-up, `ProtectedRoute`
 - **Data:** `useProfile()` sample query (Supabase `auth.getUser()`)
-- **Forms:** Contact (demo toast), Login (Supabase when configured)
+- **Forms:** Contact → `/api/submit-contact` (demo mode without Supabase), Login (Supabase when configured)
+- **Backend:** Vercel serverless `api/`, Supabase migrations in `supabase/migrations/` — see `docs/DATABASE.md`
 - **UX:** Error boundary, Sonner toasts, light/dark/system theme
 - **Env:** `src/env.ts` validates `VITE_*` (both Supabase vars required together)
 
@@ -35,8 +37,18 @@ Copy `.env.example` → `.env.local`:
 | `VITE_APP_NAME` | No | Brand name (default: Starter) |
 | `VITE_SUPABASE_URL` | Pair | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Pair | Supabase anon key |
+| `SUPABASE_URL` | Server | Same URL — Vercel + local for `dev:api` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server | Service role for API routes only |
 
-On **Vercel**, add the same `VITE_*` variables for Production (and Preview if needed). Never commit `.env.local`.
+On **Vercel**, add `VITE_*` for the browser and server vars for **Production / Preview**. Never commit `.env.local`.
+
+### Database (local dev → client launch)
+
+Use **Supabase Postgres from day one** — not a separate local DB you convert later. See **[docs/DATABASE.md](docs/DATABASE.md)** for dev project vs `supabase start` vs demo mode.
+
+1. Run `supabase/migrations/001_app_bootstrap.sql` in the SQL Editor (dev project).
+2. Set server env vars and run `npm run dev:api` to test the contact form.
+3. At client launch, run the **same migrations** on the **client’s** Supabase project and update Vercel Production env.
 
 ### Enable Supabase Auth
 
@@ -93,7 +105,7 @@ npm run dev
 |------|------------|
 | Branding | `VITE_APP_NAME` in `.env.local` and `src/config/site.ts` |
 | Nav / routes | `src/config/site.ts`, `src/App.tsx` |
-| Backend later | Add Supabase keys to `.env.local` and Vercel |
+| Database | Run `supabase/migrations/*`, then Supabase keys — `docs/DATABASE.md` |
 | Deploy | Push to GitHub → import repo in [Vercel](https://vercel.com) |
 
 ### When to use the starter vs. an existing app

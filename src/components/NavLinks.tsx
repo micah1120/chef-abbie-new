@@ -26,16 +26,17 @@ export function NavLinks({
       )}
       aria-label="Main"
     >
-      {siteConfig.nav.map((item) => {
-        const active =
-          item.href === '/'
-            ? pathname === '/'
-            : pathname.startsWith(item.href)
+      {siteConfig.nav.flatMap((item) => {
+        const href = item.href
+        if (!href) return []
 
-        return (
+        const active =
+          href === '/' ? pathname === '/' : pathname.startsWith(href)
+
+        return [
           <Link
-            key={item.href}
-            to={item.href}
+            key={href}
+            to={href}
             onClick={onNavigate}
             className={cn(
               'rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground',
@@ -45,8 +46,8 @@ export function NavLinks({
             )}
           >
             {item.label}
-          </Link>
-        )
+          </Link>,
+        ]
       })}
     </nav>
   )

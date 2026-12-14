@@ -14,6 +14,7 @@ import {
   type ContactFormValues,
   contactSchema,
 } from '@/lib/schemas/contact'
+import { ApiSubmitError, deliverContact } from '@/lib/submitContact'
 
 export function ContactForm() {
   const form = useForm<ContactFormValues>({
@@ -22,11 +23,25 @@ export function ContactForm() {
   })
 
   const onSubmit = form.handleSubmit(async (values) => {
-    await new Promise((r) => setTimeout(r, 400))
-    toast.success('Message sent (demo)', {
-      description: `Thanks, ${values.name}. Wire this form to your API next.`,
-    })
-    form.reset()
+    try {
+      const result = await deliverContact(values)
+      if (result.demo) {
+        toast.success('Message saved (demo)', {
+          description: `Thanks, ${values.name}. Add Supabase keys and run npm run dev:api to persist submissions.`,
+        })
+      } else {
+        toast.success('Message sent', {
+          description: `Thanks, ${values.name}. We'll be in touch.`,
+        })
+      }
+      form.reset()
+    } catch (error) {
+      const message =
+        error instanceof ApiSubmitError
+          ? error.message
+          : 'Could not send message.'
+      toast.error('Something went wrong', { description: message })
+    }
   })
 
   return (
