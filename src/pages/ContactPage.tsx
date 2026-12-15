@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 
 import { BonButton } from '@/components/bon/BonButton'
-import { ContactInfoLabel } from '@/components/bon/ContactInfoLabel'
+import { ContactInfoPanel, ContactInfoRow } from '@/components/bon/ContactInfoCard'
 import { PageIntro } from '@/components/bon/PageIntro'
 import { SectionHeading } from '@/components/bon/SectionHeading'
 import { Reveal } from '@/components/bon/Reveal'
@@ -71,32 +71,29 @@ export function ContactPage() {
 
             <div className="space-y-8">
               <Reveal delayMs={80}>
-                <ul className="grid gap-4 sm:grid-cols-3 sm:items-stretch">
-                  <li className="flex flex-col gap-4 rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-sm ring-1 ring-neutral-900/[0.03] sm:p-6">
-                    <ContactInfoLabel icon={PhoneIcon}>Phone</ContactInfoLabel>
+                <ContactInfoPanel>
+                  <ContactInfoRow icon={PhoneIcon} label="Phone">
                     <a
                       href={phoneHref}
-                      className="text-base font-medium tracking-wide text-neutral-900 underline-offset-4 transition-colors hover:text-neutral-600 hover:underline"
+                      className="underline-offset-4 transition-colors hover:text-neutral-600 hover:underline"
                     >
                       {siteConfig.phone}
                     </a>
-                  </li>
-                  <li className="flex flex-col gap-4 rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-sm ring-1 ring-neutral-900/[0.03] sm:p-6">
-                    <ContactInfoLabel icon={MailIcon}>Email</ContactInfoLabel>
+                  </ContactInfoRow>
+                  <ContactInfoRow icon={MailIcon} label="Email">
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="text-base font-medium leading-snug text-neutral-900 underline-offset-4 transition-colors [overflow-wrap:anywhere] hover:text-neutral-600 hover:underline"
+                      className="underline-offset-4 transition-colors [overflow-wrap:anywhere] hover:text-neutral-600 hover:underline"
                     >
                       {siteConfig.email}
                     </a>
-                  </li>
-                  <li className="flex flex-col gap-4 rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-sm ring-1 ring-neutral-900/[0.03] sm:col-span-3 sm:p-6 lg:col-span-1">
-                    <ContactInfoLabel icon={MapPinIcon}>Service area</ContactInfoLabel>
-                    <p className="text-base font-medium leading-relaxed text-balance text-neutral-900">
+                  </ContactInfoRow>
+                  <ContactInfoRow icon={MapPinIcon} label="Service area">
+                    <span className="font-normal text-neutral-800">
                       Bay Area &amp; surrounding communities
-                    </p>
-                  </li>
-                </ul>
+                    </span>
+                  </ContactInfoRow>
+                </ContactInfoPanel>
               </Reveal>
 
               <Reveal delayMs={140}>

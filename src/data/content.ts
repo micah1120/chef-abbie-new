@@ -5,18 +5,36 @@ export const loremShort =
 
 export const loremMedium = `${loremShort} Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`
 
+export const eventsPageIntro =
+  'Pop-up dinners, community market pop-ups, neighborhood gatherings, culinary competitions, TV appearances, podcasts, and chef-led workshops across the Bay Area. New dates are on the way.'
+
 export const mediaPageIntro =
-  'As seen on screen and in print — from Food Network kitchens to Bay Area press and university dining. A sampling of interviews, features, and appearances that follow Chef Abbie’s work in private homes and professional kitchens.'
+  'As seen on television, podcasts, and in print — from Food Network winnings to Bay Area press, features, and university dining. A sampling of interviews, TV appearances, podcasts, and coverage that reflect Chef Abbie’s acknowledgments and achievements.'
 
 export const homeHeroCopy = {
   eyebrow: 'Multi-Award Winning Bay Area Chef',
   title: 'Classical. Global. Personal.',
   description:
-    'Le Cordon Bleu–trained chef Abbie serves the Bay Area from restaurant kitchens to your dining room. She brings classical training and the discipline of years in award-winning kitchens to every menu — built with you, sourced from local markets, and served so you can stay with your guests.',
+    'Le Cordon Bleu–trained chef Abbie has worked across varied kitchens — from high-profile private clients to large campus operations — and now brings that experience to your Bay Area table. Every menu is built with you, sourced from local markets, and served so you can stay with your guests.',
 } as const
 
 export const homeKitchenIntro =
   'A few favorites from Abbie’s private menus — the kind of dishes she cooks for date nights, small celebrations, and long tables of friends. Each one is built on classical technique and Bay Area ingredients, scaled so you can make it at home and still make it feel special.'
+
+/** Saved for a future private-chef / booking page — not used on Recipes today. */
+export const recipesPrivateChefIntro =
+  'Home versions of what Abbie cooks for private tables — we’re getting the first set ready for you. When you’d rather host than stand at the stove, the chef will come to you — your home, a private event, a public gathering, and more — with a customized menu built around your table, Bay Area markets shopped, and the kitchen left spotless so you can stay with your guests.'
+
+export const recipesPageIntro =
+  'A recap of Abbie’s most recent meals, gatherings, holidays, and specialty shares — each one offered as a recipe card for your kitchen. Save them, share them with friends, or print them out and cook at home.'
+
+export const recipesComingSoonCopy = {
+  title: 'Recipes coming soon',
+  body: 'We’re writing up favorites from Abbie’s kitchen — clear steps, Bay Area ingredients, and portions for a table of people you love. They’ll land here first; thanks for checking in.',
+  homeBody:
+    'We’re polishing the first batch from Abbie’s private menus — the kind she cooks for friends at home. They’ll show up here soon; thanks for your patience.',
+  cta: 'Get in touch',
+} as const
 
 export const meetChefTaglineLines = ['FOOD', 'IS MY', 'LANGUAGE'] as const
 
@@ -354,7 +372,7 @@ export const galleryImages = [
 export const chefHighlights = {
   title: "Classical technique, cooked with a mother's heart",
   description:
-    "I shop the Bay Area's best markets, cook in your kitchen, serve at your table and leave it spotless, so you can simply enjoy the people around you.",
+    'From high-profile private events to large campus dining operations, she leads with classical technique, tight kitchen systems, and hospitality that scales — so guests feel cared for and every service runs with confidence.',
   stats: [
     { value: '19+', label: 'Years in hospitality' },
     { value: '80', label: 'Countries cooked for' },
@@ -363,6 +381,10 @@ export const chefHighlights = {
 } as const
 
 export const aboutTimeline = [
+  {
+    year: 'Antonin Carême Medal',
+    text: 'Recipient of the Antonin Carême Medal, honoring excellence in classical cuisine.',
+  },
   {
     year: 'Le Cordon Bleu',
     text: 'Classical culinary training — technique first, then the freedom to cook with instinct and heart.',
@@ -376,19 +398,15 @@ export const aboutTimeline = [
     text: 'Led the International House kitchen — cooking for students and guests from 80 countries under one roof.',
   },
   {
-    year: 'Compass Group',
-    text: 'Named Culinarian of the Year for leadership and creativity in the kitchen.',
-  },
-  {
     year: 'Food Network',
     text: "Multi-winner on Guy's Grocery Games and a contestant on Chopped in the Julia Child's Kitchen episode.",
   },
   {
-    year: 'Lucasfilm',
-    text: 'Cooked for Lucasfilm — private hospitality at a studio scale, still personal at the table.',
+    year: 'Compass Group',
+    text: 'Named Culinarian of the Year for leadership and creativity in the kitchen.',
   },
   {
-    year: 'Antonin Carême Medal',
-    text: 'Recipient of the Antonin Carême Medal, honoring excellence in classical cuisine.',
+    year: 'Lucasfilm',
+    text: 'Cooked for Lucasfilm — private hospitality at a studio scale, still personal at the table.',
   },
 ] as const

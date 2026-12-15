@@ -1,6 +1,5 @@
 import { PageIntro } from '@/components/bon/PageIntro'
 import { Reveal } from '@/components/bon/Reveal'
-import { ReserveSection } from '@/components/bon/ReserveSection'
 import { galleryImages, loremShort } from '@/data/content'
 
 export function GalleryPage() {
@@ -33,7 +32,6 @@ export function GalleryPage() {
           </div>
         </div>
       </section>
-      <ReserveSection variant="gallery" />
     </>
   )
 }

@@ -4,7 +4,6 @@ import { BonButton } from '@/components/bon/BonButton'
 import { Reveal } from '@/components/bon/Reveal'
 import { MenuItemCard } from '@/components/bon/MenuItemCard'
 import { PageIntro } from '@/components/bon/PageIntro'
-import { ReserveSection } from '@/components/bon/ReserveSection'
 import { loremShort, menuSections } from '@/data/content'
 
 export function MenuPage() {
@@ -44,7 +43,6 @@ export function MenuPage() {
           </div>
         </section>
       ))}
-      <ReserveSection />
     </>
   )
 }
