@@ -14,8 +14,8 @@ export function NewsletterSection() {
       <div className="mx-auto max-w-xl">
         <Reveal>
           <div className="rounded-2xl border border-neutral-200/90 bg-white p-8 shadow-sm shadow-neutral-900/5 ring-1 ring-neutral-900/5 sm:p-10">
-            <SectionHeading title="Join Our Newsletter" icon={MailOpenIcon} />
-            <p className="mx-auto mt-4 max-w-md text-base font-light leading-relaxed text-neutral-500">
+            <SectionHeading title="Join Chefs Newsletter" icon={MailOpenIcon} />
+            <p className="mx-auto mt-4 max-w-md text-center text-base font-light leading-relaxed text-neutral-500">
               {newsletterBlurb}
             </p>
             <form
@@ -47,7 +47,7 @@ export function NewsletterSection() {
                   Subscribe
                 </BonButton>
               </div>
-              <p className="mt-4 text-center text-xs font-light text-neutral-400 sm:text-left">
+              <p className="mt-4 text-center text-xs font-light text-neutral-400">
                 Unsubscribe anytime. We never share your email.
               </p>
             </form>

@@ -44,7 +44,7 @@ export const meetChefBio = [
 ] as const
 
 export const newsletterBlurb =
-  'Seasonal menus, open dates for private dinners, and recipes from the kitchen — only when there is something worth your inbox.'
+  'Stay in the loop — recipes, event updates, and a heads-up on where Chef Abbie will be next. Only when there’s something worth your inbox.'
 
 export const reserveExperienceCopy = {
   lead:
@@ -386,12 +386,8 @@ export const aboutTimeline = [
     text: 'Recipient of the Antonin Carême Medal, honoring excellence in classical cuisine.',
   },
   {
-    year: 'Le Cordon Bleu',
-    text: 'Classical culinary training — technique first, then the freedom to cook with instinct and heart.',
-  },
-  {
     year: 'Mills College',
-    text: 'Studied at Mills College at Northeastern University, grounding hospitality in both craft and community.',
+    text: 'Her current role at Mills College at Northeastern University — cooking for diverse groups of students from around the world.',
   },
   {
     year: 'UC Berkeley',
@@ -407,6 +403,10 @@ export const aboutTimeline = [
   },
   {
     year: 'Lucasfilm',
-    text: 'Cooked for Lucasfilm — private hospitality at a studio scale, still personal at the table.',
+    text: 'At the Presidio campus in San Francisco — cooking for Lucasfilm staff, George Lucas, and various actors.',
+  },
+  {
+    year: 'Le Cordon Bleu',
+    text: 'Classical culinary training — technique first, then the freedom to cook with instinct and heart.',
   },
 ] as const
