@@ -406,6 +406,16 @@
   }
 }
 
+/* Black & white checker — recipes coming-soon card frame */
+.bg-checkered-bw {
+  background-color: #ffffff;
+  background-image: repeating-conic-gradient(
+    #0a0a0a 0% 25%,
+    #ffffff 0% 50%
+  );
+  background-size: 10px 10px;
+}
+
 .booking-datetime-input {
   color-scheme: light;
 }

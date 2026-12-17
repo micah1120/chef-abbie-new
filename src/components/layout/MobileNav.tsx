@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils'
 
 const linkNotes: Record<string, string> = {
   '/': 'Welcome',
-  '/bio': 'The chef',
+  '/bio': 'Chef',
   '/recipes': 'From the kitchen',
   '/media': 'On screen & in print',
   '/events': 'At the table',

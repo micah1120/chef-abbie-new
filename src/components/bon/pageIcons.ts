@@ -14,6 +14,7 @@ import { VintageFilmCameraIcon } from '@/components/icons/VintageFilmCameraIcon'
 /** Icons for main page titles (PageIntro `title` string). */
 export const pageTitleIcons: Record<string, LucideIcon> = {
   Bio: UserRoundIcon,
+  Chef: UserRoundIcon,
   Contact: MailIcon,
   Events: CalendarDaysIcon,
   Media: VintageFilmCameraIcon as LucideIcon,

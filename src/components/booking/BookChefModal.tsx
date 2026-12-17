@@ -2,9 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  CalendarIcon,
   CheckCircle2Icon,
-  ClockIcon,
   HeartIcon,
   MailIcon,
   NotebookPenIcon,
@@ -18,12 +16,20 @@ import { useEffect, useState } from 'react'
 
 import { BonButton } from '@/components/bon/BonButton'
 import {
+  FormSubmissionDialog,
+  FormSubmissionMessage,
+} from '@/components/bon/FormSubmissionDialog'
+import { BookingDateTimeFields } from '@/components/booking/BookingDateTimeFields'
+import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { bookingRequestSchema } from '@/lib/schemas/booking'
+import { deliverBooking } from '@/lib/submitBooking'
+import { ApiSubmitError } from '@/lib/submitContact'
 import { cn } from '@/lib/utils'
 
 const partyOptions = [
@@ -140,12 +146,18 @@ function Field({
 export function BookChefModal({ open, onOpenChange }: BookChefModalProps) {
   const [step, setStep] = useState(0)
   const [form, setForm] = useState<FormState>(initialForm)
+  const [submitting, setSubmitting] = useState(false)
+  const [savedAsDemo, setSavedAsDemo] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!open) {
       const t = window.setTimeout(() => {
         setStep(0)
         setForm(initialForm)
+        setSavedAsDemo(false)
+        setSubmitting(false)
+        setSubmitError(null)
       }, 200)
       return () => window.clearTimeout(t)
     }
@@ -167,12 +179,52 @@ export function BookChefModal({ open, onOpenChange }: BookChefModalProps) {
     setStep((s) => Math.max(s - 1, 0))
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    nextStep()
+    const parsed = bookingRequestSchema.safeParse({
+      partySize: form.partySize,
+      date: form.date,
+      time: form.time,
+      firstName: form.firstName,
+      lastName: form.lastName,
+      email: form.email,
+      phone: form.phone,
+      notes: form.notes || undefined,
+    })
+    if (!parsed.success) {
+      setSubmitError(parsed.error.issues[0]?.message ?? 'Invalid form')
+      return
+    }
+
+    setSubmitting(true)
+    setSubmitError(null)
+    try {
+      const result = await deliverBooking(parsed.data)
+      setSavedAsDemo(result.demo)
+      nextStep()
+    } catch (error) {
+      const message =
+        error instanceof ApiSubmitError
+          ? error.message
+          : 'Could not send booking request.'
+      setSubmitError(message)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
+    <>
+      <FormSubmissionDialog
+        open={submitError !== null}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) setSubmitError(null)
+        }}
+        variant="error"
+        title="Could not submit"
+        description={submitError ?? ''}
+        actionLabel="Try again"
+      />
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[min(92vh,680px)]">
         <DialogHeader>
@@ -260,28 +312,15 @@ export function BookChefModal({ open, onOpenChange }: BookChefModalProps) {
               }}
             >
               <p className="text-base font-light text-neutral-600">
-                Preferred date and start time.
+                Pick an evening that works for you — typical dinners start
+                between 5:00 and 8:00 PM.
               </p>
-              <div className="rounded-2xl border border-neutral-200/90 bg-neutral-50/60 p-5 shadow-sm shadow-neutral-900/[0.04] sm:p-6">
-                <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
-                <Field
-                  label="Date"
-                  icon={CalendarIcon}
-                  type="date"
-                  required
-                  value={form.date}
-                  onChange={(v) => patch('date', v)}
-                />
-                <Field
-                  label="Time"
-                  icon={ClockIcon}
-                  type="time"
-                  required
-                  value={form.time}
-                  onChange={(v) => patch('time', v)}
-                />
-                </div>
-              </div>
+              <BookingDateTimeFields
+                date={form.date}
+                time={form.time}
+                onDateChange={(v) => patch('date', v)}
+                onTimeChange={(v) => patch('time', v)}
+              />
             </form>
           ) : null}
 
@@ -352,19 +391,29 @@ export function BookChefModal({ open, onOpenChange }: BookChefModalProps) {
           ) : null}
 
           {step === 3 ? (
-            <div className="space-y-4 text-center">
-              <CheckCircle2Icon
-                className="mx-auto size-12 text-neutral-800"
-                strokeWidth={1.25}
-                aria-hidden
-              />
-              <p className="font-serif text-2xl text-neutral-900">Thank you</p>
-              <p className="text-base font-light leading-relaxed text-neutral-600">
-                Your request for {partyLabel.toLowerCase()} on{' '}
-                {form.date || 'your chosen date'} at {form.time || 'your time'}{' '}
-                is saved locally for now. We will connect this to booking soon.
-              </p>
-            </div>
+            <FormSubmissionMessage
+              variant="success"
+              title="Thank you"
+              description={
+                savedAsDemo ? (
+                  <>
+                    Your request is saved in this browser only for now. Add
+                    Supabase env vars and run{' '}
+                    <span className="font-medium text-neutral-800">
+                      npm run dev:api
+                    </span>{' '}
+                    to store bookings in the database.
+                  </>
+                ) : (
+                  <>
+                    Your request for {partyLabel.toLowerCase()} on{' '}
+                    {form.date || 'your chosen date'} at{' '}
+                    {form.time || 'your time'} is in. Chef Abbie will follow up
+                    within one business day.
+                  </>
+                )
+              }
+            />
           ) : null}
         </div>
 
@@ -418,8 +467,9 @@ export function BookChefModal({ open, onOpenChange }: BookChefModalProps) {
               icon={SendIcon}
               iconPosition="end"
               className="ml-auto px-6 py-2"
+              disabled={submitting}
             >
-              Submit request
+              {submitting ? 'Sending…' : 'Submit request'}
             </BonButton>
           ) : null}
 
@@ -437,5 +487,6 @@ export function BookChefModal({ open, onOpenChange }: BookChefModalProps) {
         </div>
       </DialogContent>
     </Dialog>
+    </>
   )
 }

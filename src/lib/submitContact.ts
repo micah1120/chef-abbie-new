@@ -1,4 +1,5 @@
 import type { ContactFormValues } from '@/lib/schemas/contact'
+import type { ContactPageValues } from '@/lib/schemas/contactPage'
 
 const CONTACT_DEMO_KEY = 'starter-contact-demo'
 
@@ -22,6 +23,15 @@ export class ApiSubmitError extends Error {
   }
 }
 
+export function contactPageToApi(values: ContactPageValues): ContactFormValues {
+  return {
+    name: `${values.firstName} ${values.lastName}`.trim(),
+    email: values.email,
+    message: values.message,
+    phone: values.phone?.trim() || undefined,
+  }
+}
+
 /** POST contact form. 503 = no Supabase yet — caller may treat as demo-ok. */
 export async function deliverContact(
   values: ContactFormValues,
@@ -32,7 +42,12 @@ export async function deliverContact(
     const response = await fetch('/api/submit-contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
+      body: JSON.stringify({
+        name: values.name,
+        email: values.email,
+        message: values.message,
+        phone: values.phone,
+      }),
     })
 
     if (response.status === 503) {
@@ -49,4 +64,10 @@ export async function deliverContact(
     if (error instanceof ApiSubmitError) throw error
     throw new ApiSubmitError('Network error', 0)
   }
+}
+
+export async function deliverContactPage(
+  values: ContactPageValues,
+): Promise<{ stored: boolean; demo: boolean }> {
+  return deliverContact(contactPageToApi(values))
 }

@@ -2,12 +2,21 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 
 import { insertContactSubmission } from './lib/appDb'
 import { backendUnavailable, requirePost } from './lib/http'
+import { notifyFormsInbox } from './lib/notifyFormsInbox'
 import { isBackendConfigured } from './lib/supabaseAdmin'
 
 type Body = {
   name?: string
   email?: string
   message?: string
+  phone?: string
+}
+
+type ContactBody = {
+  name: string
+  email: string
+  message: string
+  phone?: string
 }
 
 function parseBody(body: unknown): ContactBody | null {
@@ -16,11 +25,13 @@ function parseBody(body: unknown): ContactBody | null {
   const name = typeof data.name === 'string' ? data.name.trim() : ''
   const email = typeof data.email === 'string' ? data.email.trim() : ''
   const message = typeof data.message === 'string' ? data.message.trim() : ''
+  const phone =
+    typeof data.phone === 'string' && data.phone.trim()
+      ? data.phone.trim()
+      : undefined
   if (!name || !email || !message) return null
-  return { name, email, message }
+  return { name, email, message, phone }
 }
-
-type ContactBody = { name: string; email: string; message: string }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!requirePost(req, res)) return
@@ -38,6 +49,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!result.stored) {
     return res.status(500).json({ error: 'Could not save submission' })
   }
+
+  const phoneLine = payload.phone ? `\nPhone: ${payload.phone}` : ''
+  void notifyFormsInbox({
+    subject: `Contact form: ${payload.name}`,
+    replyTo: payload.email,
+    text: `New contact message\n\nName: ${payload.name}\nEmail: ${payload.email}${phoneLine}\n\n${payload.message}`,
+  })
 
   return res.status(201).json({ ok: true })
 }

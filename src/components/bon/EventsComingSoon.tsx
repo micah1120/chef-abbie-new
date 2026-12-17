@@ -1,9 +1,16 @@
-import { CalendarHeartIcon, CalendarClockIcon, SparklesIcon } from 'lucide-react'
+import {
+  CalendarHeartIcon,
+  CalendarClockIcon,
+  MailOpenIcon,
+  SparklesIcon,
+} from 'lucide-react'
 
 import { BonButton } from '@/components/bon/BonButton'
 import { Reveal } from '@/components/bon/Reveal'
+import { useNewsletterModal } from '@/contexts/NewsletterModalContext'
 
 export function EventsComingSoon() {
+  const { openNewsletter } = useNewsletterModal()
   return (
     <div className="mx-auto max-w-lg">
       <Reveal>
@@ -29,7 +36,11 @@ export function EventsComingSoon() {
           </p>
 
           <div className="mt-8">
-            <BonButton to="/contact" icon={CalendarHeartIcon}>
+            <BonButton
+              type="button"
+              icon={MailOpenIcon}
+              onClick={openNewsletter}
+            >
               Get notified
             </BonButton>
           </div>
