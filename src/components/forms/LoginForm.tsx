@@ -13,13 +13,15 @@ import {
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { useAuth } from '@/contexts/AuthContext'
+import { loginErrorMessage } from '@/lib/authErrors'
+import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import { type LoginFormValues, loginSchema } from '@/lib/schemas/auth'
 
 export function LoginForm() {
-  const { signIn, signUp } = useAuth()
+  const { signIn } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in')
+  const [resetSent, setResetSent] = useState(false)
 
   const from =
     (location.state as { from?: string } | null)?.from ?? '/dashboard'
@@ -31,18 +33,32 @@ export function LoginForm() {
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {
-      if (mode === 'sign-in') {
-        await signIn(values.email, values.password)
-        toast.success('Signed in')
-      } else {
-        await signUp(values.email, values.password)
-        toast.success('Account created — check email if confirmation is required')
-      }
+      await signIn(values.email, values.password)
+      toast.success('Signed in')
       navigate(from, { replace: true })
     } catch (err) {
-      toast.error((err as Error).message || 'Authentication failed')
+      toast.error(loginErrorMessage(err))
     }
   })
+
+  async function onForgotPassword() {
+    if (!supabase || !isSupabaseConfigured) return
+    const email = form.getValues('email').trim()
+    if (!email) {
+      toast.error('Enter your email above first, then try reset.')
+      return
+    }
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/login`,
+      })
+      if (error) throw error
+      setResetSent(true)
+      toast.success('Password reset email sent (check inbox).')
+    } catch (err) {
+      toast.error(loginErrorMessage(err))
+    }
+  }
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
@@ -63,32 +79,24 @@ export function LoginForm() {
           <Input
             id="login-password"
             type="password"
-            autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'}
+            autoComplete="current-password"
             {...form.register('password')}
           />
           <FieldError errors={[form.formState.errors.password]} />
         </Field>
       </FieldGroup>
 
-      <label className="flex cursor-pointer items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          className="size-4 rounded border border-input accent-primary"
-          checked={mode === 'sign-up'}
-          onChange={(e) =>
-            setMode(e.target.checked ? 'sign-up' : 'sign-in')
-          }
-        />
-        <span className="text-muted-foreground">Create new account instead</span>
-      </label>
-
       <Button type="submit" disabled={form.formState.isSubmitting} className="w-full">
-        {form.formState.isSubmitting
-          ? 'Please wait…'
-          : mode === 'sign-in'
-            ? 'Sign in'
-            : 'Create account'}
+        {form.formState.isSubmitting ? 'Please wait…' : 'Sign in'}
       </Button>
+
+      <button
+        type="button"
+        className="w-full text-center text-xs text-neutral-500 underline-offset-2 hover:text-neutral-800 hover:underline"
+        onClick={() => void onForgotPassword()}
+      >
+        {resetSent ? 'Reset email sent' : 'Forgot password? Send reset email'}
+      </button>
     </form>
   )
 }

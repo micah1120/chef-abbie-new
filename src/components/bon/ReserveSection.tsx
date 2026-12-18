@@ -41,7 +41,7 @@ export function ReserveSection(_: ReserveSectionProps) {
               </BonButton>
             </div>
 
-            <div className="rounded-3xl border border-neutral-200/90 bg-white p-7 sm:p-9 lg:col-span-8 lg:col-start-5">
+            <div className="rounded-3xl bg-white p-7 shadow-lg shadow-neutral-900/10 sm:p-9 lg:col-span-8 lg:col-start-5">
               <div className="grid gap-8 md:grid-cols-2 md:gap-10">
                 <p className="text-base font-light leading-relaxed text-neutral-600">
                   {reserveExperienceCopy.lead}

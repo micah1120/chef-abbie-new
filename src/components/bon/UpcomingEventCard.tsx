@@ -12,7 +12,7 @@ export type UpcomingEvent = {
 
 export function UpcomingEventCard({ event }: { event: UpcomingEvent }) {
   return (
-    <article className="mx-auto flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-neutral-900/10 ring-1 ring-neutral-900/5 sm:flex-row sm:items-stretch">
+    <article className="mx-auto flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-neutral-900/10 sm:flex-row sm:items-stretch">
       <div className="flex shrink-0 flex-row items-baseline justify-center gap-2 border-b border-neutral-100 px-6 py-5 sm:flex-col sm:items-center sm:justify-center sm:border-b-0 sm:border-r sm:px-8 sm:py-10">
         <span className="font-serif text-5xl leading-none text-neutral-900 sm:text-6xl">
           {event.day}

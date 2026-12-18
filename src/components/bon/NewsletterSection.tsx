@@ -28,7 +28,7 @@ export function NewsletterSection() {
       <section className="border-t border-neutral-200/80 bg-accent-sky-muted/25 px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-xl">
           <Reveal>
-            <div className="rounded-2xl border border-neutral-200/90 bg-white p-8 shadow-sm shadow-neutral-900/5 ring-1 ring-neutral-900/5 sm:p-10">
+            <div className="rounded-2xl bg-white p-8 shadow-lg shadow-neutral-900/10 sm:p-10">
               <SectionHeading title="Join Chefs Newsletter" icon={MailOpenIcon} />
               <p className="mx-auto mt-4 max-w-md text-center text-base font-light leading-relaxed text-neutral-500">
                 {newsletterBlurb}

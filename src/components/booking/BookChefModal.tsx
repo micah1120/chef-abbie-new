@@ -271,10 +271,10 @@ export function BookChefModal({ open, onOpenChange }: BookChefModalProps) {
                       type="button"
                       onClick={() => patch('partySize', option.id)}
                       className={cn(
-                        'flex gap-4 border px-4 py-4 text-left transition-colors',
+                        'flex gap-4 rounded-xl px-4 py-4 text-left shadow-md shadow-neutral-900/5 transition-[box-shadow,background-color]',
                         form.partySize === option.id
-                          ? 'border-neutral-900 bg-white'
-                          : 'border-neutral-200 bg-white/60 hover:border-neutral-400',
+                          ? 'bg-white shadow-lg shadow-neutral-900/12'
+                          : 'bg-white/80 hover:bg-white hover:shadow-lg hover:shadow-neutral-900/10',
                       )}
                     >
                       <span

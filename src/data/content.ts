@@ -33,7 +33,7 @@ export const recipesComingSoonCopy = {
   body: 'We’re writing up favorites from Abbie’s kitchen — clear steps, Bay Area ingredients, and portions for a table of people you love. They’ll land here first; thanks for checking in.',
   homeBody:
     'We’re polishing the first batch from Abbie’s private menus — the kind she cooks for friends at home. They’ll show up here soon; thanks for your patience.',
-  cta: 'Get in touch',
+  cta: 'Get notified',
 } as const
 
 export const meetChefTaglineLines = ['FOOD', 'IS MY', 'LANGUAGE'] as const

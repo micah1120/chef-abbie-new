@@ -15,6 +15,14 @@ export function requirePost(req: VercelRequest, res: VercelResponse) {
   return true
 }
 
+export function requireGet(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== 'GET') {
+    methodNotAllowed(res, ['GET'])
+    return false
+  }
+  return true
+}
+
 export function backendUnavailable(res: VercelResponse) {
   return res.status(503).json({
     error: 'Backend not configured',

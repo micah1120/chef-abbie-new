@@ -8,7 +8,7 @@ export function ProtectedRoute() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted-foreground">
+      <div className="flex min-h-svh items-center justify-center bg-neutral-100 text-sm text-neutral-500">
         Checking session…
       </div>
     )

@@ -39,7 +39,7 @@ export function ContactInfoPanel({ className, children }: ContactInfoPanelProps)
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-sm ring-1 ring-neutral-900/[0.04]',
+        'overflow-hidden rounded-2xl bg-white shadow-lg shadow-neutral-900/10',
         className,
       )}
     >

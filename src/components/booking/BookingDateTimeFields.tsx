@@ -81,10 +81,10 @@ export function BookingDateTimeFields({
     <div className="space-y-6">
       <div
         className={cn(
-          'rounded-2xl border px-5 py-5 text-center transition-colors sm:px-6',
+          'rounded-2xl px-5 py-5 text-center shadow-md shadow-neutral-900/5 transition-[box-shadow,background-color] sm:px-6',
           hasSelection
-            ? 'border-accent-sky/50 bg-accent-sky-muted/40'
-            : 'border-neutral-200/90 bg-neutral-50/70',
+            ? 'bg-accent-sky-muted/50 shadow-lg shadow-accent-sky/25'
+            : 'bg-neutral-50/80',
         )}
       >
         <p className="text-xs font-medium tracking-[0.14em] text-neutral-500 uppercase">
@@ -107,7 +107,7 @@ export function BookingDateTimeFields({
       <button
         type="button"
         onClick={() => openPicker(dateRef)}
-        className="group w-full rounded-2xl border border-neutral-200 bg-white p-5 text-left shadow-sm shadow-neutral-900/[0.03] transition-[border-color,box-shadow] hover:border-neutral-400 focus-visible:border-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/10"
+        className="group w-full rounded-2xl bg-white p-5 text-left shadow-md shadow-neutral-900/6 transition-shadow hover:shadow-lg hover:shadow-neutral-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/10"
       >
         <span className="flex items-start gap-4">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 transition-colors group-hover:border-neutral-300">

@@ -1,8 +1,12 @@
-import { CalendarDaysIcon, PhoneIcon } from 'lucide-react'
+import { CalendarDaysIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
 import { BonButton } from '@/components/bon/BonButton'
+import {
+  FacebookBrandIcon,
+  InstagramBrandIcon,
+} from '@/components/icons/SocialBrandIcons'
 import { BonNav } from '@/components/layout/BonNav'
 import { MobileNav, MobileNavTrigger } from '@/components/layout/MobileNav'
 import { Wordmark } from '@/components/layout/Wordmark'
@@ -47,16 +51,26 @@ export function Header() {
         </div>
 
         <div className="hidden items-center justify-self-end gap-5 lg:flex">
-          <a
-            href={`tel:${siteConfig.phone.replace(/\D/g, '')}`}
-            className="group inline-flex items-center gap-2 text-[0.7rem] font-medium tracking-[0.12em] text-neutral-500 transition-colors hover:text-neutral-900"
-          >
-            <PhoneIcon
-              className="size-3.5 text-neutral-400 transition-colors group-hover:text-neutral-700"
-              aria-hidden
-            />
-            {siteConfig.phone}
-          </a>
+          <nav className="flex items-center gap-3" aria-label="Social">
+            <a
+              href={siteConfig.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex size-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:text-neutral-800"
+              aria-label="Chef Abbie on Facebook"
+            >
+              <FacebookBrandIcon className="size-4 transition-transform group-hover:scale-105" />
+            </a>
+            <a
+              href={siteConfig.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex size-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:text-neutral-800"
+              aria-label="Chef Abbie on Instagram"
+            >
+              <InstagramBrandIcon className="size-4 transition-transform group-hover:scale-105" />
+            </a>
+          </nav>
           <span className="h-5 w-px bg-neutral-200" aria-hidden />
           <BonButton
             type="button"

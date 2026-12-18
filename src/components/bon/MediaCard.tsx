@@ -39,7 +39,7 @@ export function MediaCard({ item }: { item: MediaItem }) {
   const badge = item.tag ?? label
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-neutral-900/10 ring-1 ring-neutral-900/5">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-neutral-900/10">
       <img
         src={item.image}
         alt=""

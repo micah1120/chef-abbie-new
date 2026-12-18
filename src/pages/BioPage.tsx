@@ -54,34 +54,32 @@ export function BioPage() {
       </section>
 
       <section className="bg-white px-4 py-16 sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-3xl">
           <Reveal>
-          <div className="max-w-3xl">
             <SectionHeading
               title={chefHighlights.title}
               icon={AwardIcon}
               align="left"
               titleClassName="leading-snug"
             />
-            <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-neutral-500">
+            <p className="mt-5 text-base font-light leading-relaxed text-neutral-500">
               {chefHighlights.description}
             </p>
-          </div>
 
-          <div className="mt-12 grid gap-8 border-y border-neutral-200 py-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-neutral-200">
-            {chefHighlights.stats.map((stat, index) => (
-              <Reveal key={stat.label} staggerIndex={index}>
-              <div className="sm:px-8 first:sm:pl-0 last:sm:pr-0">
-                <p className="font-serif text-5xl font-medium tracking-tight text-neutral-900 sm:text-6xl">
-                  {stat.value}
-                </p>
-                <p className="mt-3 text-[0.7rem] font-medium tracking-[0.18em] text-neutral-400 uppercase">
-                  {stat.label}
-                </p>
-              </div>
-              </Reveal>
-            ))}
-          </div>
+            <div className="mt-10 grid gap-8 border-y border-neutral-200 py-8 sm:grid-cols-3 sm:gap-4 sm:py-9 sm:divide-x sm:divide-neutral-200">
+              {chefHighlights.stats.map((stat, index) => (
+                <Reveal key={stat.label} staggerIndex={index}>
+                  <div className="sm:px-5 first:sm:pl-0 last:sm:pr-0">
+                    <p className="font-serif text-4xl font-medium tracking-tight text-neutral-900 sm:text-[2.75rem]">
+                      {stat.value}
+                    </p>
+                    <p className="mt-2 text-[0.65rem] font-medium tracking-[0.16em] text-neutral-400 uppercase">
+                      {stat.label}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>

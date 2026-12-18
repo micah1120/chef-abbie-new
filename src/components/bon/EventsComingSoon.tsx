@@ -14,7 +14,7 @@ export function EventsComingSoon() {
   return (
     <div className="mx-auto max-w-lg">
       <Reveal>
-        <div className="rounded-2xl border border-neutral-200/90 bg-neutral-50/80 px-8 py-12 text-center shadow-sm shadow-neutral-900/5 ring-1 ring-neutral-900/5 sm:px-10 sm:py-14">
+        <div className="rounded-2xl bg-neutral-50/80 px-8 py-12 text-center shadow-lg shadow-neutral-900/10 sm:px-10 sm:py-14">
           <div className="events-soon-icons mx-auto flex items-center justify-center gap-4 sm:gap-5">
             <span className="events-soon-icon events-soon-icon-a flex size-12 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 shadow-sm sm:size-14">
               <CalendarClockIcon className="size-6 sm:size-7" strokeWidth={1.35} aria-hidden />
@@ -38,6 +38,7 @@ export function EventsComingSoon() {
           <div className="mt-8">
             <BonButton
               type="button"
+              variant="solid"
               icon={MailOpenIcon}
               onClick={openNewsletter}
             >

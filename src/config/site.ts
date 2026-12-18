@@ -12,6 +12,10 @@ export const siteConfig = {
     'Private chef experiences for couples and small groups — refined menus, intimate settings, and hospitality that feels personal.',
   phone: '(415) 810-1391',
   phoneAlt: '+14158101391',
+  social: {
+    facebook: 'https://www.facebook.com/abigail.greenberg.7',
+    instagram: 'https://www.instagram.com/chefmarieabigail/',
+  },
   /** Public contact + destination for form/booking/newsletter notifications */
   email: 'chef@chefabbie.com',
   formsInboxEmail: 'chef@chefabbie.com',

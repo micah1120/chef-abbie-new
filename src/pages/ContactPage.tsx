@@ -104,7 +104,7 @@ export function ContactPage() {
           <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:items-start">
             <Reveal>
               <div className="lg:sticky lg:top-24">
-                <div className="overflow-hidden rounded-2xl shadow-lg shadow-neutral-900/10 ring-1 ring-neutral-900/5">
+                <div className="overflow-hidden rounded-2xl shadow-lg shadow-neutral-900/10">
                   <img
                     src="/contact-chef-abbie.jpg"
                     alt="Chef Abbie at a private catering event in the Bay Area"
@@ -145,7 +145,7 @@ export function ContactPage() {
               </Reveal>
 
               <Reveal delayMs={140}>
-                <div className="rounded-2xl bg-white p-6 shadow-lg shadow-neutral-900/10 ring-1 ring-neutral-900/5 sm:p-8">
+                <div className="rounded-2xl bg-white p-6 shadow-lg shadow-neutral-900/10 sm:p-8">
                   <SectionHeading
                     title="Send a message"
                     icon={MessageSquareTextIcon}

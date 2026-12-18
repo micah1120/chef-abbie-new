@@ -15,19 +15,26 @@ export function RecipeCard({
   const inModal = variant === 'modal'
 
   return (
-    <article className={className} id="recipe-print-area">
+    <article
+      className={cn(
+        className,
+        !inModal &&
+          'overflow-hidden rounded-2xl bg-white shadow-lg shadow-neutral-900/10',
+      )}
+      id="recipe-print-area"
+    >
       <img
         src={recipe.image}
         alt=""
         className={cn(
           'recipe-hero-image aspect-[16/10] w-full object-cover',
-          'rounded-2xl',
+          inModal ? 'rounded-2xl' : 'rounded-none',
         )}
       />
       <div
         className={cn(
           'bg-white',
-          inModal ? 'px-1 pt-6 sm:px-2' : 'border border-neutral-200 p-6 sm:p-8',
+          inModal ? 'px-1 pt-6 sm:px-2' : 'p-6 sm:p-8',
         )}
       >
         {inModal ? null : (

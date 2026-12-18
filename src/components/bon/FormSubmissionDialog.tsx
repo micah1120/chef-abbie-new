@@ -54,7 +54,7 @@ export function FormSubmissionDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="w-[min(100%,26rem)] rounded-2xl border-neutral-200/90 p-0 text-center shadow-xl shadow-neutral-900/15 ring-1 ring-neutral-900/5"
+        className="w-[min(100%,26rem)] rounded-2xl border-0 p-0 text-center shadow-xl shadow-neutral-900/15"
       >
         <div className="px-8 pb-9 pt-10">
           <span
